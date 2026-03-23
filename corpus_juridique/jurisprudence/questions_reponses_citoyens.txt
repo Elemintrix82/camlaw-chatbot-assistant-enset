@@ -1,0 +1,49 @@
+QUESTIONS ET RÉPONSES — DROITS DES CITOYENS CAMEROUNAIS
+
+<question>Quels sont les droits fondamentaux des citoyens camerounais ?</question>
+<reponse>La Constitution du Cameroun du 18 janvier 1996 garantit aux citoyens les droits et libertés fondamentaux suivants : le droit à la vie et à l'intégrité physique ; la liberté de conscience, de religion et de culte ; la liberté d'expression et de presse ; la liberté d'association et de réunion ; le droit de vote et d'éligibilité à partir de 20 ans ; le droit à l'éducation ; le droit à la propriété ; la liberté de circulation sur le territoire national ; le droit à un procès équitable ; la présomption d'innocence ; la protection contre la détention arbitraire. Ces droits sont garantis par le Préambule et les articles 1 à 68 de la Constitution.</reponse>
+<reference>Constitution du Cameroun, Préambule, Art. 1-68, 18 janvier 1996</reference>
+
+<question>Quel est l'âge pour voter au Cameroun ?</question>
+<reponse>Selon la loi électorale camerounaise (Loi N° 2012/001 du 19 avril 2012 portant Code électoral), tout citoyen camerounais âgé de dix-huit (18) ans révolus, jouissant de ses droits civiques et inscrit sur les listes électorales, a le droit de voter. L'inscription sur les listes électorales est une condition préalable obligatoire. Sont exclus du droit de vote les personnes condamnées à une peine afflictive ou infamante, les interdits légaux et les faillis non réhabilités.</reponse>
+<reference>Loi N° 2012/001 du 19 avril 2012, Code électoral camerounais, Art. 29-35</reference>
+
+<question>Comment éviter la prison au Cameroun ? Quels sont les droits d'un suspect ?</question>
+<reponse>Selon le Code de Procédure Pénale camerounais (Loi N° 2005/007 du 27 juillet 2005), tout suspect bénéficie des droits suivants pour éviter ou contester une détention : 1) La présomption d'innocence : toute personne est présumée innocente jusqu'à ce que sa culpabilité soit légalement établie (Art. 8 CPP). 2) Le droit à un avocat dès la garde à vue (Art. 119 CPP). 3) Le droit au silence : nul n'est obligé de s'incriminer. 4) La durée maximale de garde à vue est de 24h, renouvelable une fois (48h total) pour les crimes ordinaires. 5) Toute détention illégale peut faire l'objet d'une demande de mise en liberté devant le juge compétent. 6) Le droit de faire appel de toute décision de justice. Pour éviter des poursuites, il convient de respecter la loi et de consulter un avocat dès le début de toute procédure.</reponse>
+<reference>Loi N° 2005/007 du 27 juillet 2005, Code de Procédure Pénale (CPP), Art. 8, 119, 221</reference>
+
+<question>Quels sont les droits d'un accusé devant le tribunal au Cameroun ?</question>
+<reponse>Le Code de Procédure Pénale (CPP) camerounais garantit à tout accusé : le droit d'être jugé dans un délai raisonnable (Art. 7 CPP) ; le droit à la défense et d'être assisté d'un avocat ; le droit d'être informé des charges retenues contre lui dans une langue qu'il comprend ; le droit de confronter les témoins à charge ; le droit de faire citer des témoins à décharge ; le droit de garder le silence sans que cela soit interprété contre lui ; le droit d'appel contre tout jugement de condamnation ; le droit à l'indemnisation en cas de détention provisoire injustifiée.</reponse>
+<reference>CPP camerounais, Art. 7, 8, 296-320, Loi N° 2005/007 du 27 juillet 2005</reference>
+
+<question>Quels sont les droits au vote et à l'élection au Cameroun ?</question>
+<reponse>Le Code électoral camerounais (Loi N° 2012/001) définit les droits électoraux suivants : Droit de vote : tout citoyen de 18 ans inscrit sur les listes électorales ; Droit d'être candidat aux élections législatives : 23 ans minimum ; Droit d'être candidat à l'élection présidentielle : 35 ans minimum, de nationalité camerounaise d'origine, résider au Cameroun. Le vote est universel, égal et secret. Elections organisées : présidentielle (7 ans), législatives (5 ans), municipales (5 ans), sénatoriales. L'organe chargé des élections est Elections Cameroon (ELECAM).</reponse>
+<reference>Loi N° 2012/001 du 19 avril 2012, Code électoral, Art. 29-150 ; Constitution Art. 6</reference>
+
+<question>Comment obtenir un casier judiciaire vierge au Cameroun ?</question>
+<reponse>Le casier judiciaire au Cameroun (bulletin N°3) est délivré par le Greffe du Tribunal de Première Instance du lieu de naissance du demandeur. Pour l'obtenir : se présenter au greffe du tribunal compétent avec une pièce d'identité (CNI ou passeport) et l'acte de naissance ; payer les frais de timbre ; le bulletin est délivré en général dans les 24 à 72 heures. Il est exigé notamment pour : les concours de la fonction publique, les demandes de passeport, les procédures judiciaires, certains emplois privés. Un casier judiciaire est considéré "vierge" s'il ne comporte aucune condamnation.</reponse>
+<reference>Code de Procédure Pénale camerounais, dispositions sur le casier judiciaire</reference>
+
+<question>Quels sont les droits de la femme au Cameroun ?</question>
+<reponse>La Constitution camerounaise et les lois garantissent l'égalité des droits entre hommes et femmes. Les droits spécifiques des femmes incluent : égalité devant la loi sans discrimination fondée sur le sexe (Constitution, Préambule) ; droit au mariage librement consenti à partir de 15 ans pour les femmes (Code Civil Art. 52) ; congé de maternité de 14 semaines (Code du Travail, Art. 84) ; protection contre les violences conjugales et le harcèlement sexuel ; droit à l'héritage égal aux hommes en matière de droit civil moderne ; droit de vote et d'éligibilité à tous les postes ; droit à l'éducation et à la formation professionnelle. La loi punit les violences faites aux femmes (Code Pénal Art. 297 et suivants).</reponse>
+<reference>Constitution 1996, Code du Travail Art. 84, Code Civil, Code Pénal Art. 297</reference>
+
+<question>Quels sont les droits d'un prisonnier au Cameroun ?</question>
+<reponse>Selon la loi pénitentiaire camerounaise et le CPP, tout détenu conserve des droits fondamentaux : droit à la dignité humaine et interdiction de la torture (Constitution, Préambule) ; droit aux soins médicaux en prison ; droit de recevoir des visites de la famille (sous conditions) ; droit à l'assistance d'un avocat ; droit de correspondance ; droit à l'instruction et à la formation ; droit d'être séparé des condamnés définitifs s'il est en détention provisoire ; droit d'être présenté régulièrement au juge compétent. Le Comité international de la Croix-Rouge (CICR) et les ONG accréditées peuvent visiter les détenus.</reponse>
+<reference>CPP camerounais Art. 221-250 ; Loi pénitentiaire camerounaise</reference>
+
+<question>Comment créer une association au Cameroun ?</question>
+<reponse>La création d'une association au Cameroun est régie par la Loi N° 90/053 du 19 décembre 1990 sur la liberté d'association. Pour créer une association : 1) Rédiger les statuts et le règlement intérieur ; 2) Tenir une assemblée constitutive avec procès-verbal ; 3) Déposer un dossier à la sous-préfecture ou préfecture compétente comprenant : la demande de déclaration, les statuts en 3 exemplaires, la liste des membres fondateurs avec leurs coordonnées, le PV de l'assemblée constitutive ; 4) La récépissé de déclaration est délivré dans les 30 jours. L'association acquiert la personnalité juridique à la publication au Journal Officiel.</reponse>
+<reference>Loi N° 90/053 du 19 décembre 1990 sur la liberté d'association au Cameroun</reference>
+
+<question>Quels sont les droits d'un locataire au Cameroun ?</question>
+<reponse>Le bail d'habitation au Cameroun est régi par la Loi N° 77/016 du 16 décembre 1977 et le Code Civil. Les droits du locataire sont : droit à la jouissance paisible du logement ; droit à ce que le propriétaire assure les grosses réparations ; droit à un préavis d'au moins 3 mois avant tout congé ; droit de sous-louer avec accord du bailleur ; droit au remboursement du dépôt de garantie en fin de bail si le logement est en bon état ; protection contre l'expulsion abusive ; droit à la reconduction tacite du bail. En cas de litige, le locataire peut saisir le tribunal de grande instance.</reponse>
+<reference>Loi N° 77/016 du 16 décembre 1977, Code Civil camerounais, dispositions sur le bail</reference>
+
+<question>Comment se marier légalement au Cameroun ?</question>
+<reponse>Le mariage civil au Cameroun est régi par l'Ordonnance N° 81-02 du 29 juin 1981 (Code Civil). Conditions : être âgé d'au moins 18 ans pour l'homme et 15 ans pour la femme (avec autorisation parentale jusqu'à la majorité) ; ne pas être déjà marié (bigamie interdite) ; consentement libre des deux parties ; ne pas être parents au degré prohibé. Procédure : publier les bans à la mairie 10 jours avant le mariage ; se présenter devant l'officier d'état civil avec : CNI, actes de naissance, certificat de célibat, témoins. Le mariage traditionnel (coutumier) est reconnu s'il est transcrit à l'état civil.</reponse>
+<reference>Ordonnance N° 81-02 du 29 juin 1981, Code Civil camerounais, Art. 48-70</reference>
+
+<question>Comment obtenir la nationalité camerounaise ?</question>
+<reponse>La nationalité camerounaise est régie par la Loi N° 68/LF/3 du 11 juin 1968. On est camerounais : par filiation (si l'un des parents est camerounais) ; par naissance sur le territoire si les parents sont apatrides ou inconnus ; par naturalisation après 5 ans de résidence légale continue, bonne moralité, ressources suffisantes et intégration. La demande de naturalisation est adressée au Ministère chargé de la Justice. La nationalité peut être perdue en cas de renonciation volontaire, d'acquisition d'une nationalité étrangère incompatible, ou de révocation pour actes contraires aux intérêts de l'État.</reponse>
+<reference>Loi N° 68/LF/3 du 11 juin 1968 portant Code de la nationalité camerounaise</reference>

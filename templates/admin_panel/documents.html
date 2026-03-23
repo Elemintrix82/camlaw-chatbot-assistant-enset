@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin — Documents{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900">Gestion Documents</h1>
+        <p class="dark:text-gray-400 text-gray-500 mt-1">Upload, indexation et gestion des textes juridiques</p>
+      </div>
+    </div>
+
+    <!-- Formulaire upload -->
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 p-6 mb-8">
+      <h2 class="font-semibold dark:text-white text-gray-900 mb-5 flex items-center gap-2">
+        <i class="fa-solid fa-cloud-arrow-up text-[#007A5E]"></i> Nouveau document
+      </h2>
+      <form method="post" enctype="multipart/form-data" class="grid md:grid-cols-2 gap-4">
+        {% csrf_token %}
+        {% for field in form %}
+        <div {% if field.name == 'titre' or field.name == 'description' %}class="md:col-span-2"{% endif %}>
+          <label class="block text-sm font-medium dark:text-gray-300 text-gray-700 mb-2">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<p class="mt-1 text-xs text-red-500">{{ field.errors.0 }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="md:col-span-2">
+          <button type="submit" class="px-6 py-2.5 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors text-sm font-medium flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Uploader et indexer
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Liste documents -->
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b dark:border-gray-800 border-gray-200">
+        <h2 class="font-semibold dark:text-white text-gray-900">Tous les documents ({{ docs.count }})</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="dark:bg-[#21262D] bg-gray-50">
+              <th class="text-left px-5 py-3 dark:text-gray-400 text-gray-500 font-medium">Document</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Domaine</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Statut</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Chunks</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Date</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y dark:divide-gray-800 divide-gray-100">
+            {% for doc in docs %}
+            <tr class="dark:hover:bg-[#21262D] hover:bg-gray-50 transition-colors">
+              <td class="px-5 py-4">
+                <div class="font-medium dark:text-white text-gray-900 max-w-xs truncate">{{ doc.titre|truncatechars:50 }}</div>
+                {% if doc.reference_off %}<div class="text-xs dark:text-gray-500 text-gray-400 font-mono-jb">{{ doc.reference_off }}</div>{% endif %}
+              </td>
+              <td class="px-4 py-4">
+                <span class="text-xs px-2 py-1 rounded-full" style="background: {{ doc.badge_couleur }}20; color: {{ doc.badge_couleur }};">
+                  {{ doc.get_domaine_display }}
+                </span>
+              </td>
+              <td class="px-4 py-4">
+                {% if doc.est_indexe %}
+                <span class="flex items-center gap-1.5 text-xs text-green-400">
+                  <i class="fa-solid fa-circle-check"></i> Indexé
+                </span>
+                {% else %}
+                <span class="flex items-center gap-1.5 text-xs text-yellow-400">
+                  <i class="fa-solid fa-clock"></i> En attente
+                </span>
+                {% endif %}
+              </td>
+              <td class="px-4 py-4 dark:text-gray-300 text-gray-700">{{ doc.nb_chunks|default:"—" }}</td>
+              <td class="px-4 py-4 text-xs dark:text-gray-400 text-gray-500">{{ doc.date_upload|date:"d/m/Y" }}</td>
+              <td class="px-4 py-4">
+                <div class="flex gap-2">
+                  <button onclick="reindexer({{ doc.id }}, '{{ doc.titre|escapejs|truncatechars:30 }}')"
+                    class="px-3 py-1.5 text-xs dark:bg-[#21262D] bg-gray-100 dark:text-gray-300 text-gray-700 rounded-lg hover:bg-[#007A5E] hover:text-white transition-colors">
+                    <i class="fa-solid fa-rotate mr-1"></i> Ré-indexer
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="px-5 py-10 text-center dark:text-gray-500 text-gray-400">
+                Aucun document. Uploadez-en un ci-dessus ou lancez setup_demo_data.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function reindexer(id, titre) {
+  if (!confirm(`Ré-indexer "${titre}" ?`)) return;
+  const btn = event.target.closest('button');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> En cours...';
+  const res = await fetch(`/api/documents/${id}/reindex/`, {
+    method: 'POST',
+    headers: {'X-CSRFToken': document.cookie.match(/csrftoken=([^;]+)/)?.[1] || ''}
+  });
+  const data = await res.json();
+  if (data.succes) {
+    btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Lancé !';
+    setTimeout(() => location.reload(), 2000);
+  } else {
+    btn.innerHTML = '<i class="fa-solid fa-xmark mr-1"></i> Erreur';
+    btn.disabled = false;
+  }
+}
+</script>
+{% endblock %}

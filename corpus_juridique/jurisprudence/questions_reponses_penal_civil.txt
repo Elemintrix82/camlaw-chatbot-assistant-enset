@@ -1,0 +1,41 @@
+QUESTIONS ET RÉPONSES — DROIT PÉNAL ET CIVIL CAMEROUNAIS
+
+<question>Comment éviter la prison quand on est fonctionnaire au Cameroun ?</question>
+<reponse>Pour éviter des poursuites pénales dans l'exercice de ses fonctions, un fonctionnaire camerounais doit : 1) Respecter scrupuleusement la loi et les règlements (Art. 8 Décret 94/199) ; 2) Éviter tout acte de corruption ou de concussion (Art. 231 et 241 Code Pénal, peines de 5 à 10 ans) ; 3) Ne jamais détourner des fonds publics (Art. 184 Code Pénal, 15 à 20 ans) ; 4) Exercer ses fonctions avec probité et impartialité. En cas de poursuite, il a droit à l'assistance d'un avocat dès la garde à vue, à la présomption d'innocence, et peut saisir son administration pour une protection juridique (Art. 6 Décret 94/199). La faute personnelle détachable du service engage la responsabilité pénale personnelle du fonctionnaire.</reponse>
+<reference>Code Pénal Art. 184, 231, 241 ; Décret N° 94/199 Art. 6, 8, 26</reference>
+
+<question>Quelles sont les peines pour le vol au Cameroun ?</question>
+<reponse>Selon le Code Pénal camerounais (Loi N° 2016/007), le vol simple est puni d'un emprisonnement de 5 à 10 ans et d'une amende de 100.000 à 500.000 FCFA (Art. 318). Le vol aggravé (avec violence, la nuit, en réunion ou avec effraction) est puni de 10 à 20 ans d'emprisonnement (Art. 320). La tentative de vol est punissable. La restitution de l'objet volé peut constituer une circonstance atténuante mais ne supprime pas l'infraction.</reponse>
+<reference>Code Pénal camerounais, Loi N° 2016/007, Art. 318-320</reference>
+
+<question>Quelle est la peine pour corruption au Cameroun ?</question>
+<reponse>La corruption au Cameroun est punie par le Code Pénal (Art. 231) d'un emprisonnement de 5 à 10 ans et d'une amende de 500.000 à 5.000.000 FCFA, plus la destitution de toute fonction publique. Cela concerne aussi bien le corrupteur (corruption active) que le corrompu (corruption passive). La concussion (exiger une somme non due) est punie de 2 à 5 ans (Art. 241). Le détournement de fonds publics est puni de 15 à 20 ans et la confiscation des biens (Art. 184). Le CONAC (Commission Nationale Anti-Corruption) est chargé de lutter contre la corruption au Cameroun.</reponse>
+<reference>Code Pénal Art. 184, 231, 241 ; Loi N° 2006/016 portant création du CONAC</reference>
+
+<question>Que risque-t-on pour trafic de drogue au Cameroun ?</question>
+<reponse>Le trafic de stupéfiants au Cameroun est puni par le Code Pénal (Art. 221) d'un emprisonnement de 5 à 10 ans et d'une amende de 100.000 à 5.000.000 FCFA pour la production, le commerce et la détention illicite. En cas de trafic international organisé ou de vente aux mineurs, la peine peut aller jusqu'à 20 ans d'emprisonnement. La simple consommation peut être punie d'emprisonnement de 1 à 5 ans. La législation camerounaise est particulièrement sévère en matière de stupéfiants.</reponse>
+<reference>Code Pénal camerounais, Art. 221, Loi N° 2016/007 du 12 juillet 2016</reference>
+
+<question>Quels sont les droits au vote des Camerounais ?</question>
+<reponse>Selon la Constitution camerounaise et le Code électoral (Loi N° 2012/001 du 19 avril 2012) : tout citoyen camerounais âgé de 18 ans révolus, inscrit sur les listes électorales et jouissant de ses droits civiques a le droit de voter. Le vote est universel, égal et secret. Les élections organisées sont : présidentielle (mandat de 7 ans), législatives (5 ans), sénatoriales, et municipales. L'inscription sur les listes est gérée par ELECAM (Elections Cameroon). Sont privés du droit de vote : les condamnés à une peine afflictive ou infamante, les interdits judiciaires.</reponse>
+<reference>Constitution 1996 Art. 4 ; Code électoral Loi N° 2012/001 Art. 29-35</reference>
+
+<question>Comment divorcer au Cameroun ?</question>
+<reponse>Le divorce au Cameroun est régi par l'Ordonnance N° 81-02 du 29 juin 1981. Il peut être prononcé : par consentement mutuel (divorce amiable, sur requête conjointe) ; pour faute grave (adultère, sévices, abandon du domicile conjugal, condamnation infamante) ; après séparation de corps de plus de 3 ans. La procédure se déroule devant le Tribunal de Grande Instance. Il faut saisir un avocat, déposer une requête, une audience de conciliation est tentée avant le jugement. En cas de divorce, le juge statue sur la garde des enfants, la pension alimentaire et le partage des biens.</reponse>
+<reference>Ordonnance N° 81-02 du 29 juin 1981, Code Civil camerounais, Art. 171-230</reference>
+
+<question>Quels sont les droits des enfants au Cameroun ?</question>
+<reponse>Le Cameroun a ratifié la Convention Internationale des Droits de l'Enfant (CIDE) et protège les enfants par plusieurs textes. Les droits fondamentaux des enfants incluent : le droit à la vie et à la santé ; le droit à l'éducation (école obligatoire jusqu'à 14 ans) ; la protection contre le travail des enfants (interdit avant 14 ans, Code du Travail Art. 86) ; la protection contre les violences et abus (Code Pénal Art. 296 et suivants) ; le droit à un nom et une nationalité ; protection spéciale des enfants en conflit avec la loi (juge pour enfants, juridictions spécialisées). L'âge de la responsabilité pénale est fixé à 10 ans, avec un régime spécial jusqu'à 18 ans.</reponse>
+<reference>CIDE ratifiée par le Cameroun ; Code du Travail Art. 86 ; Code Pénal ; Code de Procédure Pénale</reference>
+
+<question>Comment hériter légalement au Cameroun ?</question>
+<reponse>La succession au Cameroun peut être régie par le droit civil moderne ou par le droit coutumier selon le régime matrimonial. En droit civil (Ordonnance 81-02) : les héritiers légaux sont le conjoint survivant, les enfants et descendants, puis les parents et collatéraux. En l'absence de testament, la succession est partagée entre héritiers réservataires. Le testament peut être authentique (devant notaire) ou olographe (manuscrit, daté, signé). En droit coutumier : les règles varient selon l'ethnie et la région. En cas de litige successoral, le tribunal de grande instance est compétent. Un notaire est recommandé pour régler la succession.</reponse>
+<reference>Ordonnance N° 81-02 du 29 juin 1981, Code Civil camerounais, Art. 745-1100</reference>
+
+<question>Quels sont les droits d'un employeur face à un salarié défaillant ?</question>
+<reponse>Selon le Code du Travail camerounais, un employeur peut : prononcer des sanctions disciplinaires graduelles (avertissement, blâme, mise à pied) avant un licenciement ; licencier pour faute grave (abandon de poste, vol, insubordination) sans préavis ni indemnité (Art. 34) ; licencier pour motif économique avec respecter la procédure légale (préavis, indemnités) ; recourir à l'Inspecteur du Travail en cas de conflit. L'employeur ne peut pas : licencier une femme enceinte, un délégué du personnel sans autorisation, ou un salarié sans motif valable (sous peine de licenciement abusif, Art. 36). Tout licenciement doit être notifié par écrit.</reponse>
+<reference>Code du Travail camerounais, Loi N° 92/007, Art. 34-40</reference>
+
+<question>Comment créer une entreprise au Cameroun ?</question>
+<reponse>Pour créer une entreprise au Cameroun, les étapes principales sont : 1) Choisir la forme juridique : SARL (capital minimum 1.000.000 FCFA), SA (capital minimum 10.000.000 FCFA), SNC, entreprise individuelle ; 2) S'immatriculer au Registre du Commerce et du Crédit Mobilier (RCCM) au tribunal ; 3) Obtenir un Numéro de Contribuable à la Direction Générale des Impôts ; 4) S'affilier à la CNPS (Caisse Nationale de Prévoyance Sociale) pour ses employés ; 5) Ouvrir un compte bancaire professionnel ; 6) Publier un avis de constitution dans un journal d'annonces légales. L'OHADA (Organisation pour l'Harmonisation en Afrique du Droit des Affaires) régit le droit commercial camerounais.</reponse>
+<reference>Acte Uniforme OHADA relatif au droit des sociétés commerciales ; Code général des Impôts camerounais</reference>

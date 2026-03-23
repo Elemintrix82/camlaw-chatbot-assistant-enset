@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin — Utilisateurs{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900 mb-8">
+      <i class="fa-solid fa-users text-[#007A5E] mr-2"></i>Utilisateurs ({{ page_obj.paginator.count }})
+    </h1>
+
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="dark:bg-[#21262D] bg-gray-50">
+              <th class="text-left px-5 py-3 dark:text-gray-400 text-gray-500 font-medium">Utilisateur</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Rôle</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Profession</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Vérifié</th>
+              <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Inscription</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y dark:divide-gray-800 divide-gray-100">
+            {% for user in page_obj %}
+            <tr class="dark:hover:bg-[#21262D] hover:bg-gray-50 transition-colors">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-[#007A5E] flex items-center justify-center text-white text-xs font-semibold">
+                    {{ user.first_name|slice:":1"|upper|default:user.username|slice:":1"|upper }}
+                  </div>
+                  <div>
+                    <p class="font-medium dark:text-white text-gray-900">{{ user.get_full_name|default:user.username }}</p>
+                    <p class="text-xs dark:text-gray-500 text-gray-400">{{ user.email }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <span class="text-xs px-2.5 py-1 rounded-full font-medium
+                  {% if user.role == 'ADMIN' %}bg-[#CE1126]/20 text-[#CE1126]
+                  {% elif user.role == 'JURISTE' %}bg-[#B8860B]/20 text-[#B8860B]
+                  {% else %}bg-[#007A5E]/20 text-[#007A5E]{% endif %}">
+                  {{ user.get_role_display }}
+                </span>
+              </td>
+              <td class="px-4 py-4 dark:text-gray-300 text-gray-700">{{ user.get_profession_display|default:"—" }}</td>
+              <td class="px-4 py-4">
+                {% if user.est_verifie %}
+                <i class="fa-solid fa-circle-check text-green-400"></i>
+                {% else %}
+                <i class="fa-solid fa-circle-xmark text-gray-500"></i>
+                {% endif %}
+              </td>
+              <td class="px-4 py-4 text-xs dark:text-gray-400 text-gray-500">{{ user.date_joined|date:"d/m/Y" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="flex justify-center gap-2 mt-6">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 text-sm">Précédent</a>
+      {% endif %}
+      <span class="px-4 py-2 text-sm dark:text-gray-400 text-gray-500">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 text-sm">Suivant</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

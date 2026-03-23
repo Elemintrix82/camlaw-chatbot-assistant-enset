@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-5 py-2.5 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors font-medium;
+  }
+  .card-dark {
+    @apply dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200;
+  }
+  .input-field {
+    /* Mode clair : fond blanc, texte gris foncé */
+    @apply w-full px-4 py-3 rounded-xl border text-sm transition-colors;
+    @apply bg-white text-gray-900 border-gray-300;
+    @apply placeholder:text-gray-400;
+    @apply focus:outline-none focus:border-[#007A5E] focus:ring-2 focus:ring-[#007A5E]/20;
+    /* Mode sombre : fond gris foncé, texte blanc cassé */
+    @apply dark:bg-[#21262D] dark:text-gray-100 dark:border-gray-600;
+    @apply dark:placeholder:text-gray-500;
+    @apply dark:focus:border-[#007A5E] dark:focus:ring-[#007A5E]/30;
+  }
+  .badge-domaine {
+    @apply text-xs px-2.5 py-1 rounded-full font-medium;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

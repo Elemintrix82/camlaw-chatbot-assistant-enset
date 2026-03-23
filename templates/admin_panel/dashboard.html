@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin — Dashboard{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900">
+          <i class="fa-solid fa-shield-halved text-[#007A5E] mr-2"></i>Panneau Admin
+        </h1>
+        <p class="dark:text-gray-400 text-gray-500 mt-1">Gestion de CamLaw AI Assistant</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="{% url 'admin_documents' %}" class="px-4 py-2 bg-[#007A5E] text-white rounded-xl text-sm hover:bg-[#006B52] transition-colors flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Ajouter document
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation admin -->
+    <div class="flex gap-2 mb-8 overflow-x-auto">
+      {% for item in "12345" %}
+      <a href="{% if forloop.counter == 1 %}{% url 'admin_dashboard' %}
+               {% elif forloop.counter == 2 %}{% url 'admin_documents' %}
+               {% elif forloop.counter == 3 %}{% url 'admin_utilisateurs' %}
+               {% elif forloop.counter == 4 %}{% url 'admin_conversations' %}
+               {% else %}{% url 'admin_entrainement' %}{% endif %}"
+         class="flex-shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors
+           {% if forloop.counter == 1 %}bg-[#007A5E] text-white{% else %}dark:bg-[#161B22] bg-white dark:text-gray-400 text-gray-600 border dark:border-gray-800 border-gray-200 hover:border-[#007A5E]{% endif %}">
+        <i class="fa-solid {% if forloop.counter == 1 %}fa-gauge-high{% elif forloop.counter == 2 %}fa-file-lines{% elif forloop.counter == 3 %}fa-users{% elif forloop.counter == 4 %}fa-comments{% else %}fa-brain{% endif %} mr-1.5"></i>
+        {% if forloop.counter == 1 %}Dashboard{% elif forloop.counter == 2 %}Documents{% elif forloop.counter == 3 %}Utilisateurs{% elif forloop.counter == 4 %}Conversations{% else %}Modèle IA{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- Stats globales -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-users text-blue-400 text-sm"></i>
+          </div>
+          <span class="text-xs dark:text-gray-400 text-gray-500">Utilisateurs</span>
+        </div>
+        <div class="text-2xl font-bold dark:text-white text-gray-900">{{ stats.nb_users }}</div>
+      </div>
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-[#007A5E]/20 flex items-center justify-center">
+            <i class="fa-solid fa-file-lines text-[#007A5E] text-sm"></i>
+          </div>
+          <span class="text-xs dark:text-gray-400 text-gray-500">Docs indexés</span>
+        </div>
+        <div class="text-2xl font-bold text-[#007A5E]">{{ stats.nb_docs_indexes }}/{{ stats.nb_docs }}</div>
+      </div>
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-[#FCD116]/20 flex items-center justify-center">
+            <i class="fa-solid fa-comments text-[#B8860B] text-sm"></i>
+          </div>
+          <span class="text-xs dark:text-gray-400 text-gray-500">Conversations</span>
+        </div>
+        <div class="text-2xl font-bold dark:text-white text-gray-900">{{ stats.nb_conversations }}</div>
+        <div class="text-xs dark:text-gray-500 text-gray-400 mt-1">+{{ stats.nb_convs_jour }} aujourd'hui</div>
+      </div>
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-message text-purple-400 text-sm"></i>
+          </div>
+          <span class="text-xs dark:text-gray-400 text-gray-500">Messages</span>
+        </div>
+        <div class="text-2xl font-bold dark:text-white text-gray-900">{{ stats.nb_messages }}</div>
+        <div class="text-xs dark:text-gray-500 text-gray-400 mt-1">+{{ stats.nb_messages_jour }} aujourd'hui</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Modèle actif -->
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 p-6">
+        <h2 class="font-semibold dark:text-white text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-brain text-[#007A5E]"></i> Modèle LLM actif
+        </h2>
+        {% if model_actif %}
+        <div class="space-y-3">
+          <div class="flex justify-between text-sm">
+            <span class="dark:text-gray-400 text-gray-500">Version</span>
+            <span class="dark:text-white text-gray-900 font-mono-jb text-xs">{{ model_actif.version }}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="dark:text-gray-400 text-gray-500">Documents</span>
+            <span class="dark:text-white text-gray-900">{{ model_actif.nb_documents }}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="dark:text-gray-400 text-gray-500">Date entraîn.</span>
+            <span class="dark:text-white text-gray-900">{{ model_actif.date_train|date:"d/m/Y" }}</span>
+          </div>
+          {% if model_actif.accuracy %}
+          <div class="flex justify-between text-sm">
+            <span class="dark:text-gray-400 text-gray-500">Précision</span>
+            <span class="text-[#007A5E] font-semibold">{{ model_actif.accuracy|floatformat:1 }}%</span>
+          </div>
+          {% endif %}
+        </div>
+        {% else %}
+        <p class="dark:text-gray-400 text-gray-500 text-sm">Aucun modèle enregistré.</p>
+        {% endif %}
+        <a href="{% url 'admin_entrainement' %}" class="mt-5 w-full block text-center py-2 text-sm bg-[#007A5E]/15 text-[#007A5E] rounded-xl hover:bg-[#007A5E] hover:text-white transition-colors">
+          <i class="fa-solid fa-rotate mr-1"></i> Gérer le modèle
+        </a>
+      </div>
+
+      <!-- Derniers utilisateurs -->
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 p-6">
+        <h2 class="font-semibold dark:text-white text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-users text-blue-400"></i> Nouveaux utilisateurs
+        </h2>
+        <div class="space-y-3">
+          {% for user in derniers_users %}
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-[#007A5E] flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
+              {{ user.first_name|slice:":1"|upper|default:user.username|slice:":1"|upper }}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium dark:text-white text-gray-900 truncate">{{ user.get_full_name|default:user.username }}</p>
+              <p class="text-xs dark:text-gray-500 text-gray-400">{{ user.get_role_display }} · {{ user.date_joined|date:"d/m/Y" }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

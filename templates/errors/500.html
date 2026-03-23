@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Erreur serveur (500){% endblock %}
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50 flex items-center justify-center px-6">
+  <div class="text-center max-w-md">
+    {% load static %}
+    <img src="{% static 'images/logo-camlaw.svg' %}" alt="CamLaw" class="h-16 w-16 mx-auto mb-6 opacity-40"/>
+    <div class="font-garamond text-8xl font-bold text-[#CE1126] mb-4">500</div>
+    <h1 class="font-garamond text-2xl font-semibold dark:text-white text-gray-900 mb-3">Erreur serveur</h1>
+    <p class="dark:text-gray-400 text-gray-500 mb-8">Une erreur inattendue s'est produite. Nos équipes ont été notifiées.</p>
+    <a href="/" class="px-6 py-3 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors inline-flex items-center gap-2">
+      <i class="fa-solid fa-house"></i>Retour à l'accueil
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Mon Tableau de Bord{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  <!-- Navbar -->
+  {% include 'partials/navbar.html' %}
+
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <!-- En-tête -->
+    <div class="mb-8">
+      <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900">
+        Bonjour, {{ request.user.first_name|default:request.user.username }} 👋
+      </h1>
+      <p class="dark:text-gray-400 text-gray-500 mt-1">Votre espace CamLaw AI Assistant</p>
+    </div>
+
+    <!-- Stats rapides -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="text-2xl font-bold text-[#007A5E]">{{ nb_questions }}</div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Questions posées</div>
+      </div>
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="text-2xl font-bold text-[#FCD116]">{{ nb_mes_conversations }}</div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Conversations</div>
+      </div>
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="text-2xl font-bold text-[#CE1126]">{{ nb_documents_indexes }}</div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Docs disponibles</div>
+      </div>
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl p-5 border dark:border-gray-800 border-gray-200">
+        <div class="text-2xl font-bold dark:text-white text-gray-900">
+          {{ request.user.get_profession_display|default:"—" }}
+        </div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Votre profession</div>
+      </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="grid md:grid-cols-3 gap-4 mb-10">
+      <a href="{% url 'chat_interface' %}" class="dark:bg-[#1A3A2A] bg-[#E6F4EE] rounded-2xl p-6 border border-[#007A5E]/30 hover:border-[#007A5E] transition-all group">
+        <div class="w-12 h-12 bg-[#007A5E] rounded-xl flex items-center justify-center mb-4">
+          <i class="fa-solid fa-comments text-white text-xl"></i>
+        </div>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-1 group-hover:text-[#007A5E] transition-colors">Nouvelle question</h3>
+        <p class="text-sm dark:text-gray-400 text-gray-500">Posez une question juridique</p>
+      </a>
+      <a href="{% url 'bibliotheque' %}" class="dark:bg-[#161B22] bg-white rounded-2xl p-6 border dark:border-gray-800 border-gray-200 hover:border-[#007A5E] transition-all group">
+        <div class="w-12 h-12 bg-[#B8860B]/20 rounded-xl flex items-center justify-center mb-4">
+          <i class="fa-solid fa-book-open text-[#B8860B] text-xl"></i>
+        </div>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-1 group-hover:text-[#007A5E] transition-colors">Bibliothèque</h3>
+        <p class="text-sm dark:text-gray-400 text-gray-500">Consulter les textes juridiques</p>
+      </a>
+      <a href="{% url 'historique' %}" class="dark:bg-[#161B22] bg-white rounded-2xl p-6 border dark:border-gray-800 border-gray-200 hover:border-[#007A5E] transition-all group">
+        <div class="w-12 h-12 bg-[#1E3A5F]/20 rounded-xl flex items-center justify-center mb-4">
+          <i class="fa-solid fa-clock-rotate-left text-[#1E3A5F] dark:text-blue-400 text-xl"></i>
+        </div>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-1 group-hover:text-[#007A5E] transition-colors">Historique</h3>
+        <p class="text-sm dark:text-gray-400 text-gray-500">Vos conversations passées</p>
+      </a>
+    </div>
+
+    <!-- Conversations récentes -->
+    {% if conversations_recentes %}
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b dark:border-gray-800 border-gray-200 flex items-center justify-between">
+        <h2 class="font-semibold dark:text-white text-gray-900">Conversations récentes</h2>
+        <a href="{% url 'historique' %}" class="text-sm text-[#007A5E] hover:underline">Voir tout</a>
+      </div>
+      <div class="divide-y dark:divide-gray-800 divide-gray-100">
+        {% for conv in conversations_recentes %}
+        <a href="{% url 'chat_interface' %}?conv_id={{ conv.id }}" class="flex items-center gap-4 px-6 py-4 hover:dark:bg-[#21262D] hover:bg-gray-50 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#007A5E]/15 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-scale-balanced text-[#007A5E]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-medium dark:text-white text-gray-900 truncate">{{ conv.titre }}</p>
+            <p class="text-xs dark:text-gray-400 text-gray-500 mt-0.5">{{ conv.nb_messages }} messages · {{ conv.updated_at|date:"d M Y" }}</p>
+          </div>
+          <i class="fa-solid fa-chevron-right dark:text-gray-600 text-gray-300"></i>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="text-center py-16 dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200">
+      <i class="fa-solid fa-comments text-4xl text-[#007A5E]/30 mb-4"></i>
+      <h3 class="font-semibold dark:text-white text-gray-900 mb-2">Aucune conversation encore</h3>
+      <p class="dark:text-gray-400 text-gray-500 text-sm mb-6">Posez votre première question juridique</p>
+      <a href="{% url 'chat_interface' %}" class="px-6 py-3 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors">
+        Commencer
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- Lien admin -->
+    {% if request.user.role == 'ADMIN' %}
+    <div class="mt-6 p-4 dark:bg-[#1A2332] bg-blue-50 rounded-xl border dark:border-blue-900/50 border-blue-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-shield-halved text-blue-400"></i>
+          <span class="dark:text-blue-300 text-blue-700 font-medium">Panneau Administrateur</span>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="text-sm text-blue-400 hover:underline">Accéder →</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

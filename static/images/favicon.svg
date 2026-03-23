@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Fond circulaire -->
+  <circle cx="32" cy="32" r="32" fill="#007A5E"/>
+
+  <!-- Balance de justice stylisée -->
+  <!-- Mât central -->
+  <line x1="32" y1="12" x2="32" y2="48" stroke="#FCD116" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Barre horizontale de la balance -->
+  <line x1="14" y1="22" x2="50" y2="22" stroke="#FCD116" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Plateau gauche (chaîne) -->
+  <line x1="14" y1="22" x2="16" y2="32" stroke="#FCD116" stroke-width="1.5"/>
+  <line x1="14" y1="22" x2="12" y2="32" stroke="#FCD116" stroke-width="1.5"/>
+  <!-- Plateau gauche -->
+  <path d="M10 32 Q13 34 16 32" stroke="#FCD116" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Plateau droit (chaîne) -->
+  <line x1="50" y1="22" x2="52" y2="32" stroke="#FCD116" stroke-width="1.5"/>
+  <line x1="50" y1="22" x2="48" y2="32" stroke="#FCD116" stroke-width="1.5"/>
+  <!-- Plateau droit -->
+  <path d="M46 32 Q49 34 52 32" stroke="#FCD116" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Base de la balance -->
+  <line x1="24" y1="48" x2="40" y2="48" stroke="#FCD116" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Silhouette carte Cameroun simplifiée (triangle stylisé) -->
+  <path d="M32 50 L27 58 L37 58 Z" fill="#CE1126" opacity="0.9"/>
+
+  <!-- Étoile (drapeau camerounais) -->
+  <polygon points="32,14 32.8,16.5 35.5,16.5 33.3,18 34.1,20.5 32,19 29.9,20.5 30.7,18 28.5,16.5 31.2,16.5"
+           fill="#FCD116" transform="translate(0,-4)"/>
+</svg>

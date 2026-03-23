@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ doc.titre|truncatechars:50 }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-4xl mx-auto px-6 py-10">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-sm dark:text-gray-400 text-gray-500 mb-6">
+      <a href="{% url 'bibliotheque' %}" class="hover:text-[#007A5E] transition-colors">Bibliothèque</a>
+      <i class="fa-solid fa-chevron-right text-xs"></i>
+      <span class="dark:text-white text-gray-900">{{ doc.titre|truncatechars:40 }}</span>
+    </nav>
+
+    <!-- En-tête document -->
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 p-8 mb-6">
+      <div class="flex items-start gap-5">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
+             style="background: {{ doc.badge_couleur }}20;">
+          <i class="fa-solid
+            {% if doc.type_doc == 'DECRET' %}fa-stamp{% elif doc.type_doc == 'CODE' %}fa-book{% else %}fa-file-lines{% endif %}
+            text-2xl" style="color: {{ doc.badge_couleur }};"></i>
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs px-3 py-1 rounded-full font-medium"
+                  style="background: {{ doc.badge_couleur }}20; color: {{ doc.badge_couleur }};">
+              {{ doc.get_type_doc_display }}
+            </span>
+            <span class="text-xs px-3 py-1 rounded-full dark:bg-gray-800 bg-gray-100 dark:text-gray-400 text-gray-600">
+              {{ doc.get_domaine_display }}
+            </span>
+          </div>
+          <h1 class="font-garamond text-2xl font-semibold dark:text-white text-gray-900 mb-3">{{ doc.titre }}</h1>
+          <div class="flex flex-wrap gap-4 text-sm dark:text-gray-400 text-gray-500">
+            {% if doc.reference_off %}<span class="font-mono-jb"><i class="fa-solid fa-hashtag mr-1"></i>{{ doc.reference_off }}</span>{% endif %}
+            {% if doc.date_document %}<span><i class="fa-regular fa-calendar mr-1"></i>{{ doc.date_document|date:"d MMMM Y" }}</span>{% endif %}
+            {% if doc.nb_chunks %}<span><i class="fa-solid fa-cubes mr-1"></i>{{ doc.nb_chunks }} chunks indexés</span>{% endif %}
+          </div>
+          {% if doc.description %}
+          <p class="dark:text-gray-300 text-gray-600 text-sm mt-4 leading-relaxed">{{ doc.description }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <a href="{% url 'chat_interface' %}?q={{ doc.titre|urlencode }}" class="px-5 py-2.5 bg-[#007A5E] text-white rounded-xl text-sm hover:bg-[#006B52] transition-colors flex items-center gap-2">
+          <i class="fa-solid fa-comments"></i> Interroger ce document
+        </a>
+        {% if doc.fichier_pdf %}
+        <a href="{{ doc.fichier_pdf.url }}" target="_blank" class="px-5 py-2.5 dark:bg-[#21262D] bg-gray-100 dark:text-gray-300 text-gray-700 rounded-xl text-sm hover:border-[#007A5E] border border-transparent transition-colors flex items-center gap-2">
+          <i class="fa-solid fa-file-pdf text-red-400"></i> Télécharger PDF
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Texte extrait -->
+    {% if doc.texte_extrait %}
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b dark:border-gray-800 border-gray-200 flex items-center gap-3">
+        <i class="fa-solid fa-file-lines text-[#007A5E]"></i>
+        <h2 class="font-semibold dark:text-white text-gray-900">Extrait du texte</h2>
+      </div>
+      <div class="p-6">
+        <div class="font-crimson text-sm dark:text-gray-300 text-gray-700 leading-relaxed whitespace-pre-wrap max-h-96 overflow-y-auto">{{ doc.texte_extrait }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

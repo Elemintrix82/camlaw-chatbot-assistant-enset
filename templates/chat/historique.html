@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Historique des conversations{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-4xl mx-auto px-6 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900">Historique</h1>
+        <p class="dark:text-gray-400 text-gray-500 mt-1">Toutes vos conversations avec CamLaw AI</p>
+      </div>
+      <a href="{% url 'chat_interface' %}" class="px-4 py-2 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors text-sm flex items-center gap-2">
+        <i class="fa-solid fa-plus"></i> Nouvelle
+      </a>
+    </div>
+
+    <div class="space-y-3">
+      {% for conv in page_obj %}
+      <a href="{% url 'chat_interface' %}?conv_id={{ conv.id }}"
+         class="block dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 p-5
+                hover:border-[#007A5E] transition-all group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#007A5E]/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-scale-balanced text-[#007A5E]"></i>
+            </div>
+            <div>
+              <h3 class="font-medium dark:text-white text-gray-900 group-hover:text-[#007A5E] transition-colors">
+                {{ conv.titre|truncatechars:70 }}
+              </h3>
+              <div class="flex items-center gap-3 mt-1">
+                <span class="text-xs dark:text-gray-500 text-gray-400">
+                  <i class="fa-regular fa-calendar mr-1"></i>{{ conv.created_at|date:"d M Y à H:i" }}
+                </span>
+                <span class="text-xs dark:text-gray-500 text-gray-400">
+                  <i class="fa-solid fa-comments mr-1"></i>{{ conv.nb_messages }} messages
+                </span>
+                {% if conv.domaine %}
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[#007A5E]/15 text-[#007A5E]">{{ conv.domaine }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right dark:text-gray-600 text-gray-300 group-hover:text-[#007A5E] transition-colors mt-2"></i>
+        </div>
+      </a>
+      {% empty %}
+      <div class="text-center py-20 dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200">
+        <i class="fa-solid fa-comments text-4xl text-[#007A5E]/30 mb-4"></i>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-2">Aucune conversation</h3>
+        <p class="dark:text-gray-400 text-gray-500 text-sm mb-6">Commencez à poser des questions juridiques</p>
+        <a href="{% url 'chat_interface' %}" class="px-6 py-3 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors">
+          Démarrer
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="flex justify-center gap-2 mt-8">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 hover:border-[#007A5E] transition-colors text-sm">
+        <i class="fa-solid fa-chevron-left mr-1"></i> Précédent
+      </a>
+      {% endif %}
+      <span class="px-4 py-2 text-sm dark:text-gray-400 text-gray-500">
+        Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+      </span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 hover:border-[#007A5E] transition-colors text-sm">
+        Suivant <i class="fa-solid fa-chevron-right ml-1"></i>
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

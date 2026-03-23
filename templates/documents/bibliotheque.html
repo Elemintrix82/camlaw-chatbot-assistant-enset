@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Bibliothèque Juridique{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <!-- En-tête -->
+    <div class="mb-8">
+      <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900">Bibliothèque Juridique</h1>
+      <p class="dark:text-gray-400 text-gray-500 mt-1">{{ page_obj.paginator.count }} documents indexés — Corpus juridique camerounais</p>
+    </div>
+
+    <!-- Filtres -->
+    <form method="get" class="flex flex-wrap gap-3 mb-8">
+      <input type="text" name="q" value="{{ query }}" placeholder="Rechercher un document..."
+        class="flex-1 min-w-48 px-4 py-2 rounded-xl dark:bg-[#21262D] bg-white border dark:border-gray-700 border-gray-200 dark:text-gray-200 text-gray-800 outline-none focus:border-[#007A5E] transition-colors text-sm"/>
+      <select name="domaine" class="px-4 py-2 rounded-xl dark:bg-[#21262D] bg-white border dark:border-gray-700 border-gray-200 dark:text-gray-200 text-gray-800 outline-none focus:border-[#007A5E] transition-colors text-sm">
+        <option value="">Tous les domaines</option>
+        {% for val, label in domaine_choices %}
+        <option value="{{ val }}" {% if domaine_actif == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <select name="type" class="px-4 py-2 rounded-xl dark:bg-[#21262D] bg-white border dark:border-gray-700 border-gray-200 dark:text-gray-200 text-gray-800 outline-none focus:border-[#007A5E] transition-colors text-sm">
+        <option value="">Tous les types</option>
+        {% for val, label in type_choices %}
+        <option value="{{ val }}" {% if type_actif == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="px-5 py-2 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors text-sm">
+        <i class="fa-solid fa-search mr-1"></i> Filtrer
+      </button>
+      {% if query or domaine_actif or type_actif %}
+      <a href="{% url 'bibliotheque' %}" class="px-5 py-2 dark:bg-[#21262D] bg-gray-100 dark:text-gray-400 text-gray-600 rounded-xl hover:text-[#007A5E] transition-colors text-sm flex items-center">
+        <i class="fa-solid fa-xmark mr-1"></i> Effacer
+      </a>
+      {% endif %}
+    </form>
+
+    <!-- Grille documents -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for doc in page_obj %}
+      <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 overflow-hidden hover:border-[#007A5E] transition-all group">
+        <!-- Badge domaine -->
+        <div class="h-2" style="background: {{ doc.badge_couleur }};"></div>
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background: {{ doc.badge_couleur }}20;">
+              <i class="fa-solid
+                {% if doc.type_doc == 'DECRET' %}fa-stamp
+                {% elif doc.type_doc == 'LOI' %}fa-gavel
+                {% elif doc.type_doc == 'CODE' %}fa-book
+                {% elif doc.type_doc == 'JURISPRUDENCE' %}fa-landmark
+                {% else %}fa-file-lines{% endif %}"
+                style="color: {{ doc.badge_couleur }};"></i>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-full font-medium"
+                  style="background: {{ doc.badge_couleur }}20; color: {{ doc.badge_couleur }};">
+              {{ doc.get_domaine_display }}
+            </span>
+          </div>
+          <h3 class="font-semibold dark:text-white text-gray-900 text-sm leading-tight mb-2 group-hover:text-[#007A5E] transition-colors">
+            {{ doc.titre|truncatechars:80 }}
+          </h3>
+          {% if doc.reference_off %}
+          <p class="text-xs dark:text-gray-500 text-gray-400 font-mono-jb mb-2">{{ doc.reference_off }}</p>
+          {% endif %}
+          <div class="flex items-center gap-3 text-xs dark:text-gray-500 text-gray-400 mb-4">
+            {% if doc.date_document %}<span><i class="fa-regular fa-calendar mr-1"></i>{{ doc.date_document|date:"d/m/Y" }}</span>{% endif %}
+            {% if doc.nb_chunks %}<span><i class="fa-solid fa-cubes mr-1"></i>{{ doc.nb_chunks }} chunks</span>{% endif %}
+          </div>
+          <div class="flex gap-2">
+            <a href="{% url 'detail_document' doc.id %}" class="flex-1 text-center py-2 text-xs dark:bg-[#21262D] bg-gray-100 dark:text-gray-300 text-gray-700 rounded-xl hover:bg-[#007A5E] hover:text-white transition-colors">
+              <i class="fa-solid fa-eye mr-1"></i> Consulter
+            </a>
+            <a href="{% url 'chat_interface' %}?q={{ doc.titre|urlencode }}" class="flex-1 text-center py-2 text-xs bg-[#007A5E]/15 text-[#007A5E] rounded-xl hover:bg-[#007A5E] hover:text-white transition-colors">
+              <i class="fa-solid fa-comments mr-1"></i> Interroger
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-3 text-center py-20">
+        <i class="fa-solid fa-book text-4xl dark:text-gray-700 text-gray-300 mb-4"></i>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-2">Aucun document trouvé</h3>
+        <p class="dark:text-gray-400 text-gray-500 text-sm">Modifiez vos filtres ou lancez setup_demo_data</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="flex justify-center gap-2 mt-8">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&domaine={{ domaine_actif }}&type={{ type_actif }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 text-sm hover:border-[#007A5E] transition-colors">
+        <i class="fa-solid fa-chevron-left mr-1"></i> Précédent
+      </a>
+      {% endif %}
+      <span class="px-4 py-2 text-sm dark:text-gray-400 text-gray-500">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}&q={{ query }}&domaine={{ domaine_actif }}&type={{ type_actif }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 text-sm hover:border-[#007A5E] transition-colors">
+        Suivant <i class="fa-solid fa-chevron-right ml-1"></i>
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

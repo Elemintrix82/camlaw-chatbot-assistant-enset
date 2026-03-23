@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Page introuvable (404){% endblock %}
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50 flex items-center justify-center px-6">
+  <div class="text-center max-w-md">
+    {% load static %}
+    <img src="{% static 'images/logo-camlaw.svg' %}" alt="CamLaw" class="h-16 w-16 mx-auto mb-6 opacity-40"/>
+    <div class="font-garamond text-8xl font-bold text-[#007A5E] mb-4">404</div>
+    <h1 class="font-garamond text-2xl font-semibold dark:text-white text-gray-900 mb-3">Page introuvable</h1>
+    <p class="dark:text-gray-400 text-gray-500 mb-8">La page que vous cherchez n'existe pas ou a été déplacée.</p>
+    <div class="flex gap-4 justify-center">
+      <a href="/" class="px-6 py-3 bg-[#007A5E] text-white rounded-xl hover:bg-[#006B52] transition-colors">
+        <i class="fa-solid fa-house mr-2"></i>Accueil
+      </a>
+      <a href="{% url 'chat_interface' %}" class="px-6 py-3 dark:bg-[#161B22] bg-white border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 rounded-xl hover:border-[#007A5E] transition-colors">
+        <i class="fa-solid fa-comments mr-2"></i>Chat
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

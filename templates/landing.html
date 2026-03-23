@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<!-- NAV MINIMALISTE -->
+<nav class="fixed top-0 left-0 right-0 z-40 px-6 py-4 flex items-center justify-between backdrop-blur-md bg-white/5 border-b border-white/5">
+  <a href="/" class="flex items-center gap-3">
+    <img src="{% static 'images/logo-camlaw.svg' %}" alt="CamLaw" class="h-9 w-9"/>
+    <span class="font-garamond text-xl font-semibold dark:text-white text-gray-900">CamLaw <span class="text-[#007A5E]">AI</span></span>
+  </a>
+  <div class="flex items-center gap-4">
+    <button onclick="toggleTheme()" class="p-2 rounded-lg dark:text-gray-400 text-gray-600 hover:text-[#007A5E] transition-colors" title="Changer de thème">
+      <i class="fa-solid fa-moon dark:hidden"></i>
+      <i class="fa-solid fa-sun hidden dark:inline"></i>
+    </button>
+    <a href="{% url 'connexion' %}" class="text-sm dark:text-gray-300 text-gray-700 hover:text-[#007A5E] transition-colors">Connexion</a>
+    <a href="{% url 'inscription' %}" class="px-4 py-2 bg-[#007A5E] text-white text-sm rounded-xl hover:bg-[#006B52] transition-colors font-medium">
+      Commencer
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center justify-center pt-20 px-6 relative overflow-hidden">
+  <!-- Fond décoratif -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-20 left-1/4 w-96 h-96 bg-[#007A5E]/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-1/4 w-80 h-80 bg-[#FCD116]/8 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-10 w-2 h-32 bg-[#007A5E] opacity-30 rounded-full"></div>
+    <div class="absolute top-1/3 right-10 w-2 h-20 bg-[#CE1126] opacity-20 rounded-full"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#007A5E]/15 border border-[#007A5E]/30 rounded-full text-[#007A5E] text-sm font-medium mb-8">
+      <i class="fa-solid fa-brain"></i>
+      Intelligence Artificielle · Droit Camerounais
+    </div>
+
+    <h1 class="font-garamond text-5xl md:text-7xl font-bold dark:text-white text-gray-900 leading-tight mb-6">
+      L'Intelligence<br/>
+      <span class="text-[#007A5E]">Juridique</span>
+      <span class="text-[#FCD116]"> Camerounaise</span>
+    </h1>
+
+    <p class="text-xl dark:text-gray-300 text-gray-600 max-w-2xl mx-auto mb-10 font-source">
+      Posez vos questions juridiques en français et obtenez des réponses précises,
+      citées et référencées depuis les textes officiels camerounais.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+      <a href="{% url 'inscription' %}" class="px-8 py-4 bg-[#007A5E] text-white rounded-2xl text-lg font-semibold hover:bg-[#006B52] transition-all shadow-lg shadow-[#007A5E]/30 flex items-center gap-3">
+        <i class="fa-solid fa-rocket"></i>
+        Commencer gratuitement
+      </a>
+      <a href="{% url 'connexion' %}" class="px-8 py-4 dark:bg-white/10 bg-gray-100 dark:text-white text-gray-900 rounded-2xl text-lg font-semibold hover:dark:bg-white/20 hover:bg-gray-200 transition-all flex items-center gap-3">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Se connecter
+      </a>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto">
+      <div class="text-center">
+        <div class="text-3xl font-bold text-[#007A5E]">{{ nb_docs }}+</div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Documents indexés</div>
+      </div>
+      <div class="text-center border-x dark:border-gray-700 border-gray-200">
+        <div class="text-3xl font-bold text-[#FCD116]">{{ nb_convs }}+</div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Conversations</div>
+      </div>
+      <div class="text-center">
+        <div class="text-3xl font-bold text-[#CE1126]">40+</div>
+        <div class="text-sm dark:text-gray-400 text-gray-500 mt-1">Articles couverts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS DÉMO INTERACTIVES -->
+<section class="py-20 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900 mb-3">
+        Essayez une question
+      </h2>
+      <p class="dark:text-gray-400 text-gray-500">Cliquez sur une question pour voir CamLaw AI en action</p>
+    </div>
+    <div class="space-y-3" id="demo-questions">
+      {% for q in demo_questions %}
+      <button onclick="lancerDemo('{{ q|escapejs }}')"
+        class="w-full text-left px-5 py-4 rounded-xl dark:bg-[#161B22] bg-gray-50 border dark:border-gray-700 border-gray-200
+               hover:border-[#007A5E] hover:dark:bg-[#1A3A2A] hover:bg-[#E6F4EE]
+               transition-all group flex items-center gap-4">
+        <span class="w-8 h-8 rounded-lg bg-[#007A5E]/15 flex items-center justify-center flex-shrink-0
+                     group-hover:bg-[#007A5E]/30 transition-colors">
+          <i class="fa-solid fa-balance-scale text-[#007A5E] text-sm"></i>
+        </span>
+        <span class="dark:text-gray-200 text-gray-700 font-source">{{ q }}</span>
+        <i class="fa-solid fa-arrow-right ml-auto dark:text-gray-500 text-gray-400 group-hover:text-[#007A5E] transition-colors"></i>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINES JURIDIQUES -->
+<section class="py-20 px-6 dark:bg-[#161B22]/50 bg-gray-50/80">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900 mb-3">Domaines couverts</h2>
+      <p class="dark:text-gray-400 text-gray-500">Expertise en droit camerounais sur tous les domaines essentiels</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {% for d in domaines %}
+      <div class="p-5 rounded-2xl dark:bg-[#161B22] bg-white border dark:border-gray-800 border-gray-200
+                  hover:scale-105 transition-transform cursor-default">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+             style="background: {{ d.couleur }}20;">
+          <i class="fa-solid {{ d.icone }} text-xl" style="color: {{ d.couleur }};"></i>
+        </div>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-1">{{ d.nom }}</h3>
+        <p class="text-sm dark:text-gray-400 text-gray-500">{{ d.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="py-20 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900 mb-3">Comment ça marche ?</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for etape in "123" %}
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-2xl bg-[#007A5E] flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+          {% if forloop.counter == 1 %}1{% elif forloop.counter == 2 %}2{% else %}3{% endif %}
+        </div>
+        <h3 class="font-semibold dark:text-white text-gray-900 mb-2">
+          {% if forloop.counter == 1 %}Posez votre question
+          {% elif forloop.counter == 2 %}L'IA analyse les textes
+          {% else %}Obtenez la réponse citée{% endif %}
+        </h3>
+        <p class="text-sm dark:text-gray-400 text-gray-500">
+          {% if forloop.counter == 1 %}En français naturel, décrivez votre situation juridique
+          {% elif forloop.counter == 2 %}Notre RAG recherche dans les textes officiels camerounais
+          {% else %}Réponse précise avec articles et références officielles{% endif %}
+        </p>
+      </div>
+      {% if not forloop.last %}
+      <div class="hidden md:flex items-center justify-center">
+        <i class="fa-solid fa-arrow-right text-gray-300 text-2xl"></i>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t dark:border-gray-800 border-gray-200 py-8 px-6">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <img src="{% static 'images/logo-camlaw.svg' %}" alt="CamLaw" class="h-8 w-8"/>
+      <span class="font-garamond dark:text-gray-300 text-gray-700">CamLaw AI Assistant</span>
+    </div>
+    <p class="text-sm dark:text-gray-500 text-gray-400">
+      © 2024 CamLaw AI — Spécialisé en droit camerounais 🇨🇲
+    </p>
+    <div class="flex gap-4 text-sm dark:text-gray-500 text-gray-400">
+      <a href="{% url 'bibliotheque' %}" class="hover:text-[#007A5E] transition-colors">Bibliothèque</a>
+      <a href="{% url 'connexion' %}" class="hover:text-[#007A5E] transition-colors">Connexion</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function lancerDemo(question) {
+  window.location.href = "{% url 'inscription' %}";
+}
+</script>
+{% endblock %}

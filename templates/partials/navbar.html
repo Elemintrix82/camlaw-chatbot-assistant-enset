@@ -1,0 +1,66 @@
+{% load static %}
+<nav class="sticky top-0 z-30 dark:bg-[#161B22]/95 bg-white/95 backdrop-blur-sm border-b dark:border-gray-800 border-gray-200 px-6 py-3">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="{% static 'images/logo-camlaw.svg' %}" alt="CamLaw" class="h-8 w-8"/>
+      <span class="font-garamond text-lg font-semibold dark:text-white text-gray-900">
+        Cam<span class="text-[#007A5E]">Law</span> AI
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <a href="{% url 'chat_interface' %}" class="px-3 py-2 text-sm rounded-lg {% if request.resolver_match.url_name == 'chat_interface' %}text-[#007A5E] dark:bg-[#1A3A2A] bg-[#E6F4EE]{% else %}dark:text-gray-400 text-gray-600 hover:text-[#007A5E]{% endif %} transition-colors">
+        <i class="fa-solid fa-comments mr-1.5"></i>Chat
+      </a>
+      <a href="{% url 'bibliotheque' %}" class="px-3 py-2 text-sm rounded-lg {% if request.resolver_match.url_name == 'bibliotheque' %}text-[#007A5E] dark:bg-[#1A3A2A] bg-[#E6F4EE]{% else %}dark:text-gray-400 text-gray-600 hover:text-[#007A5E]{% endif %} transition-colors">
+        <i class="fa-solid fa-book mr-1.5"></i>Bibliothèque
+      </a>
+      {% if request.user.role == 'ADMIN' %}
+      <a href="{% url 'admin_dashboard' %}" class="px-3 py-2 text-sm rounded-lg dark:text-gray-400 text-gray-600 hover:text-[#007A5E] transition-colors">
+        <i class="fa-solid fa-shield-halved mr-1.5"></i>Admin
+      </a>
+      {% endif %}
+
+      <!-- Toggle thème -->
+      <button onclick="toggleTheme()" class="p-2 rounded-lg dark:text-gray-400 text-gray-500 hover:text-[#007A5E] transition-colors">
+        <i class="fa-solid fa-moon dark:hidden"></i>
+        <i class="fa-solid fa-sun hidden dark:inline"></i>
+      </button>
+
+      <!-- Menu utilisateur -->
+      <div class="relative" id="user-menu-wrapper">
+        <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl dark:hover:bg-[#21262D] hover:bg-gray-100 transition-colors">
+          <div class="w-7 h-7 rounded-full bg-[#007A5E] flex items-center justify-center text-white text-xs font-semibold">
+            {{ request.user.first_name|slice:":1"|upper|default:request.user.username|slice:":1"|upper }}
+          </div>
+          <span class="text-sm dark:text-gray-300 text-gray-700 hidden sm:inline">
+            {{ request.user.first_name|default:request.user.username|truncatechars:15 }}
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs dark:text-gray-500 text-gray-400"></i>
+        </button>
+        <div id="user-menu" class="hidden absolute right-0 top-full mt-1 w-48 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 shadow-xl overflow-hidden z-50">
+          <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-4 py-3 text-sm dark:text-gray-300 text-gray-700 dark:hover:bg-[#21262D] hover:bg-gray-50 transition-colors">
+            <i class="fa-solid fa-gauge-high w-4 text-center dark:text-gray-500 text-gray-400"></i>Dashboard
+          </a>
+          <a href="{% url 'historique' %}" class="flex items-center gap-3 px-4 py-3 text-sm dark:text-gray-300 text-gray-700 dark:hover:bg-[#21262D] hover:bg-gray-50 transition-colors">
+            <i class="fa-solid fa-clock-rotate-left w-4 text-center dark:text-gray-500 text-gray-400"></i>Historique
+          </a>
+          <div class="border-t dark:border-gray-800 border-gray-100"></div>
+          <a href="{% url 'deconnexion' %}" class="flex items-center gap-3 px-4 py-3 text-sm text-red-500 dark:hover:bg-[#21262D] hover:bg-gray-50 transition-colors">
+            <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>Déconnexion
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<script>
+function toggleUserMenu() {
+  document.getElementById('user-menu').classList.toggle('hidden');
+}
+document.addEventListener('click', function(e) {
+  if (!document.getElementById('user-menu-wrapper').contains(e.target)) {
+    document.getElementById('user-menu').classList.add('hidden');
+  }
+});
+</script>

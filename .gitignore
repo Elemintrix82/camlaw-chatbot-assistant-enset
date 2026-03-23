@@ -1,0 +1,57 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+
+# ─── Environnement virtuel ────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env
+
+# ─── Django ───────────────────────────────────────────────────────────────────
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+local_settings.py
+
+# ─── Modèle LLM fine-tuné (488 MB — trop lourd pour git) ─────────────────────
+# Pour régénérer : python manage.py train_model --epochs 3
+camlaw_model/
+
+# ─── Index FAISS (généré automatiquement) ────────────────────────────────────
+# Pour régénérer : python manage.py index_corpus --rebuild
+camlaw_index/
+
+# ─── Node / Tailwind ─────────────────────────────────────────────────────────
+node_modules/
+
+# ─── Fichiers temporaires / OS ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+
+# ─── Fichiers de travail temporaires ─────────────────────────────────────────
+constitution_brut_extrait.txt
+constitution_complete_propre.txt
+constitution_propre.txt
+.ai_loading.flag
+documents_rag/

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin — Conversations{% endblock %}
+
+{% block content %}
+<div class="min-h-screen dark:bg-[#0D1117] bg-gray-50">
+  {% include 'partials/navbar.html' %}
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <h1 class="font-garamond text-3xl font-semibold dark:text-white text-gray-900 mb-8">
+      <i class="fa-solid fa-comments text-[#007A5E] mr-2"></i>Conversations ({{ page_obj.paginator.count }})
+    </h1>
+    <div class="dark:bg-[#161B22] bg-white rounded-2xl border dark:border-gray-800 border-gray-200 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="dark:bg-[#21262D] bg-gray-50">
+            <th class="text-left px-5 py-3 dark:text-gray-400 text-gray-500 font-medium">Conversation</th>
+            <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Utilisateur</th>
+            <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Messages</th>
+            <th class="text-left px-4 py-3 dark:text-gray-400 text-gray-500 font-medium">Date</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y dark:divide-gray-800 divide-gray-100">
+          {% for conv in page_obj %}
+          <tr class="dark:hover:bg-[#21262D] hover:bg-gray-50 transition-colors">
+            <td class="px-5 py-4">
+              <p class="font-medium dark:text-white text-gray-900 max-w-xs truncate">{{ conv.titre|truncatechars:55 }}</p>
+              {% if conv.domaine %}<span class="text-xs text-[#007A5E]">{{ conv.domaine }}</span>{% endif %}
+            </td>
+            <td class="px-4 py-4 dark:text-gray-300 text-gray-700">
+              {% if conv.utilisateur %}{{ conv.utilisateur.get_full_name|default:conv.utilisateur.username }}
+              {% else %}<span class="dark:text-gray-500 text-gray-400 italic">Anonyme</span>{% endif %}
+            </td>
+            <td class="px-4 py-4 dark:text-gray-300 text-gray-700">{{ conv.nb_messages }}</td>
+            <td class="px-4 py-4 text-xs dark:text-gray-400 text-gray-500">{{ conv.created_at|date:"d/m/Y H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="px-5 py-10 text-center dark:text-gray-500 text-gray-400">Aucune conversation.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+    <div class="flex justify-center gap-2 mt-6">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 text-sm">Précédent</a>{% endif %}
+      <span class="px-4 py-2 text-sm dark:text-gray-400 text-gray-500">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2 dark:bg-[#161B22] bg-white rounded-xl border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 text-sm">Suivant</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
